@@ -2,7 +2,7 @@
 
 Homepage prototype for the Bricks & Mortgages WordPress redesign. The remaining page templates and staging migration follow approval of the homepage direction.
 
-[Live homepage preview](https://meemansak.github.io/Bricks-and-mortgages/) · [GitHub release downloads](https://github.com/meemansak/Bricks-and-mortgages/releases/tag/v0.1.0) · [Hostinger installation guide](docs/hostinger.md)
+[Live homepage preview](https://meemansak.github.io/Bricks-and-mortgages/) · [GitHub release downloads](https://github.com/meemansak/Bricks-and-mortgages/releases/tag/v0.2.0) · [Hostinger installation guide](docs/hostinger.md)
 
 The block theme lives in `theme/bricks-mortgages/`. The release provides a WordPress theme ZIP and a Hostinger-ready static HTML ZIP with SHA-256 checksums. Its CSS, fonts, images and JavaScript are packaged with the theme. A self-hosted WordPress server can run the theme without Node.js.
 
@@ -29,4 +29,6 @@ Open `http://127.0.0.1:9465/`. The instance lives for the duration of the proces
 - WordPress can save template, template part, navigation and global-style edits in the database. A saved customisation can take precedence over an updated theme file. Review existing overrides in the Site Editor before updating a staging copy.
 - Run `./scripts/package-theme.sh` to rebuild and verify the WordPress ZIP. Run `python3 scripts/package-static.py` to build the static ZIP. GitHub Pages publishes the unpacked static ZIP from `gh-pages`. The `main` branch holds the editable theme and packaging scripts.
 
-The current logo was copied from the public website for this prototype. DM Sans and Instrument Serif are self-hosted with their SIL Open Font Licences in `assets/fonts/`. The portrait and guide cover remain labelled placeholders.
+The current logo was copied from the public website for this prototype. Manrope and Cormorant Garamond are self-hosted with their SIL Open Font Licences in `assets/fonts/`. The portrait and guide cover remain labelled placeholders.
+
+Create and publish a WordPress page with the slug `first-home-advice` to enable the sample service page and connect the first service card. WordPress uses the theme’s matching page template. The preview Blueprint creates this page during setup.

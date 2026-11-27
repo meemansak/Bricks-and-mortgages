@@ -37,7 +37,7 @@ function bricks_mortgages_enqueue_navigation() {
 add_action( 'wp_enqueue_scripts', 'bricks_mortgages_enqueue_navigation' );
 
 function bricks_mortgages_enqueue_home_motion() {
-	if ( ! is_front_page() ) {
+	if ( ! is_front_page() && ! is_page( 'first-home-advice' ) ) {
 		return;
 	}
 

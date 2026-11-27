@@ -4,6 +4,10 @@
  * Slug: bricks-mortgages/service-cards
  * Categories: bricks-mortgages
  */
+$first_home = get_page_by_path( 'first-home-advice' );
+$first_home_url = $first_home && 'publish' === $first_home->post_status
+	? get_permalink( $first_home )
+	: 'https://bricksandmortgages.co.nz/first-home-buyer/';
 ?>
 <!-- wp:group {"tagName":"section","className":"bm-shell bm-section bm-services","anchor":"services"} -->
 <section id="services" class="wp-block-group bm-shell bm-section bm-services">
@@ -28,7 +32,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><a href="https://bricksandmortgages.co.nz/first-home-buyer/">Buy my first home</a></h3>
+<h3 class="wp-block-heading"><a href="<?php echo esc_url( $first_home_url ); ?>">Buy my first home</a></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->

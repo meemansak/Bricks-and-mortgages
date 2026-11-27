@@ -12,7 +12,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "vfs",
-        "path": "/release/bricks-mortgages-preview-0.1.0.zip"
+        "path": "/release/bricks-mortgages-preview-0.2.0.zip"
       },
       "options": {
         "activate": true
@@ -29,7 +29,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php'; $sample = get_post( 1 ); if ( $sample && 'hello-world' === $sample->post_name ) { wp_delete_post( 1, true ); }"
+      "code": "<?php require '/wordpress/wp-load.php'; $sample = get_post( 1 ); if ( $sample && 'hello-world' === $sample->post_name ) { wp_delete_post( 1, true ); } if ( ! get_page_by_path( 'first-home-advice' ) ) { wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'First-home mortgage advice', 'post_name' => 'first-home-advice' ) ); } update_option( 'permalink_structure', '/%postname%/' );"
     }
   ]
 }

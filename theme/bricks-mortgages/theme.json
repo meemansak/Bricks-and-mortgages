@@ -43,36 +43,36 @@
       "fontFamilies": [
         {
           "slug": "body",
-          "name": "DM Sans",
-          "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+          "name": "Manrope",
+          "fontFamily": "\"Manrope\", system-ui, sans-serif",
           "fontFace": [
             {
-              "fontFamily": "DM Sans",
+              "fontFamily": "Manrope",
               "fontStyle": "normal",
               "fontWeight": "400 700",
               "fontDisplay": "swap",
-              "src": ["file:./assets/fonts/dm-sans.woff2"]
+              "src": ["file:./assets/fonts/manrope.woff2"]
             }
           ]
         },
         {
           "slug": "display",
-          "name": "Instrument Serif",
-          "fontFamily": "\"Instrument Serif\", Georgia, serif",
+          "name": "Cormorant Garamond",
+          "fontFamily": "\"Cormorant Garamond\", Georgia, serif",
           "fontFace": [
             {
-              "fontFamily": "Instrument Serif",
+              "fontFamily": "Cormorant Garamond",
               "fontStyle": "normal",
-              "fontWeight": "400",
+              "fontWeight": "600",
               "fontDisplay": "swap",
-              "src": ["file:./assets/fonts/instrument-serif.woff2"]
+              "src": ["file:./assets/fonts/cormorant-garamond.woff2"]
             },
             {
-              "fontFamily": "Instrument Serif",
+              "fontFamily": "Cormorant Garamond",
               "fontStyle": "italic",
-              "fontWeight": "400",
+              "fontWeight": "600",
               "fontDisplay": "swap",
-              "src": ["file:./assets/fonts/instrument-serif-italic.woff2"]
+              "src": ["file:./assets/fonts/cormorant-garamond-italic.woff2"]
             }
           ]
         }
@@ -95,7 +95,7 @@
     "elements": {
       "heading": {
         "color": { "text": "var:preset|color|deep-gold" },
-        "typography": { "fontFamily": "var:preset|font-family|display", "fontWeight": "400", "lineHeight": "1.05" }
+        "typography": { "fontFamily": "var:preset|font-family|display", "fontWeight": "600", "lineHeight": "1.05" }
       },
       "link": {
         "color": { "text": "var:preset|color|maroon" }
