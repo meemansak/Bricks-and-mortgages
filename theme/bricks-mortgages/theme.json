@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "65ch",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "paper", "name": "Paper", "color": "#FAF7F2" },
+        { "slug": "white", "name": "White", "color": "#FFFFFF" },
+        { "slug": "ink", "name": "Ink", "color": "#211B1C" },
+        { "slug": "muted-ink", "name": "Muted ink", "color": "#615457" },
+        { "slug": "maroon", "name": "Maroon", "color": "#551926" },
+        { "slug": "deep-maroon", "name": "Deep maroon", "color": "#3D111B" },
+        { "slug": "deep-gold", "name": "Deep gold", "color": "#76541F" },
+        { "slug": "soft-gold", "name": "Soft gold", "color": "#E5C98A" },
+        { "slug": "border", "name": "Border", "color": "#DFD3C6" }
+      ]
+    },
+    "spacing": {
+      "units": ["px", "rem", "%", "vw"],
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        { "slug": "s", "name": "Small", "size": "0.75rem" },
+        { "slug": "m", "name": "Medium", "size": "1.25rem" },
+        { "slug": "l", "name": "Large", "size": "2.5rem" },
+        { "slug": "section", "name": "Section", "size": "clamp(3.75rem, 7vw, 6.75rem)" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontSizes": [
+        { "slug": "small", "name": "Small", "size": "0.875rem" },
+        { "slug": "body", "name": "Body", "size": "clamp(1rem, 0.95rem + 0.25vw, 1.125rem)" },
+        { "slug": "section-title", "name": "Section title", "size": "clamp(2.25rem, 1.8rem + 2.3vw, 3.25rem)" },
+        { "slug": "hero", "name": "Hero", "size": "clamp(2.75rem, 2rem + 3.3vw, 4.875rem)" }
+      ],
+      "fontFamilies": [
+        {
+          "slug": "body",
+          "name": "DM Sans",
+          "fontFamily": "\"DM Sans\", system-ui, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "400 700",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/dm-sans.woff2"]
+            }
+          ]
+        },
+        {
+          "slug": "display",
+          "name": "Instrument Serif",
+          "fontFamily": "\"Instrument Serif\", Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Instrument Serif",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/instrument-serif.woff2"]
+            },
+            {
+              "fontFamily": "Instrument Serif",
+              "fontStyle": "italic",
+              "fontWeight": "400",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/instrument-serif-italic.woff2"]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|paper",
+      "text": "var:preset|color|ink"
+    },
+    "spacing": {
+      "blockGap": "0"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|body",
+      "fontSize": "var:preset|font-size|body",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "heading": {
+        "color": { "text": "var:preset|color|deep-gold" },
+        "typography": { "fontFamily": "var:preset|font-family|display", "fontWeight": "400", "lineHeight": "1.05" }
+      },
+      "link": {
+        "color": { "text": "var:preset|color|maroon" }
+      },
+      "button": {
+        "color": { "background": "var:preset|color|maroon", "text": "var:preset|color|white" },
+        "border": { "radius": "3px" },
+        "typography": { "fontFamily": "var:preset|font-family|body", "fontWeight": "600" }
+      }
+    }
+  },
+  "templateParts": [
+    { "area": "header", "name": "header", "title": "Header" },
+    { "area": "footer", "name": "footer", "title": "Footer" }
+  ]
+}

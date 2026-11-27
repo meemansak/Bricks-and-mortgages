@@ -1,0 +1,35 @@
+{
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "6.9.4"
+  },
+  "features": {
+    "networking": false
+  },
+  "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "vfs",
+        "path": "/release/bricks-mortgages-preview-0.1.0.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Bricks & Mortgages",
+        "blogdescription": "Mortgage advice in Lower Hutt",
+        "blog_public": "0",
+        "WPLANG": "en_NZ"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $sample = get_post( 1 ); if ( $sample && 'hello-world' === $sample->post_name ) { wp_delete_post( 1, true ); }"
+    }
+  ]
+}
