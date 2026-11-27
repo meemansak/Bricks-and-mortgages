@@ -1,7 +1,7 @@
 /*
 Theme Name: Bricks & Mortgages
 Description: An editorial WordPress block theme for Bricks & Mortgages. Homepage prototype.
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.6
 Requires PHP: 7.4
 Text Domain: bricks-mortgages
@@ -18,8 +18,8 @@ Text Domain: bricks-mortgages
   --bm-soft-gold: #e5c98a;
   --bm-border: #dfd3c6;
   --bm-line-gold: #b39663;
-  --bm-display: "Instrument Serif", Georgia, serif;
-  --bm-text: "DM Sans", system-ui, sans-serif;
+  --bm-display: "Cormorant Garamond", Georgia, serif;
+  --bm-text: "Manrope", system-ui, sans-serif;
   --bm-gutter: clamp(1.25rem, 4.2vw, 3.75rem);
   --bm-section-gap: clamp(3.75rem, 7vw, 6.75rem);
 }
@@ -36,6 +36,7 @@ body {
 }
 
 .wp-site-blocks { padding: 0; }
+.bm-home { overflow-x: clip; }
 
 .wp-site-blocks > *,
 .bm-home > * { margin-block-start: 0; }
@@ -55,7 +56,7 @@ body {
   margin: 0;
   color: var(--bm-gold);
   font-family: var(--bm-display);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.03;
 }
 
@@ -87,18 +88,31 @@ body {
   padding: .7rem 1.1rem;
   border: 1px solid var(--bm-maroon);
   border-radius: 3px;
-  color: var(--bm-white);
-  background: var(--bm-maroon);
+  color: var(--bm-button-ink, var(--bm-white));
+  background: var(--bm-button-fill, var(--bm-maroon));
   font: 600 .9375rem/1.3 var(--bm-text);
   text-align: center;
   text-decoration: none;
 }
 
-.bm-site-header .wp-element-button:hover,
-.bm-home .wp-element-button:hover {
-  border-color: var(--bm-deep-maroon);
-  color: var(--bm-white);
-  background: var(--bm-deep-maroon);
+.bm-site-header .wp-element-button:is(:hover, :focus-visible, :active),
+.bm-home .wp-element-button:is(:hover, :focus-visible, :active),
+.bm-nav-ready .bm-nav-toggle:is(:hover, :focus-visible, :active) {
+  color: var(--bm-button-fill, var(--bm-maroon));
+  background: var(--bm-button-ink, var(--bm-white));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bm-site-header .wp-element-button,
+  .bm-home .wp-element-button,
+  .bm-nav-toggle {
+    transition: color .22s ease, background-color .22s ease, transform .22s ease;
+  }
+  .bm-site-header .wp-element-button:hover,
+  .bm-home .wp-element-button:hover { transform: translateY(-2px); }
+  .bm-site-header .wp-element-button:active,
+  .bm-home .wp-element-button:active,
+  .bm-nav-toggle:active { transform: translateY(1px); }
 }
 
 .bm-actions.wp-block-buttons {
@@ -146,7 +160,12 @@ body {
 
 .bm-logo { inline-size: 8.1rem; flex: none; }
 .bm-logo a { display: block; }
-.bm-logo img { display: block; inline-size: 100%; block-size: auto; }
+.bm-logo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  filter: brightness(0) saturate(100%) invert(13%) sepia(36%) saturate(2343%) hue-rotate(320deg) brightness(93%) contrast(95%);
+}
 
 .bm-navigation.wp-block-navigation { margin-inline-start: auto; color: var(--bm-ink); }
 
@@ -190,7 +209,7 @@ body {
   letter-spacing: -.025em;
 }
 
-.bm-hero-title em { font-weight: 400; }
+.bm-hero-title em { font-weight: 600; }
 
 .bm-hero-copy::before {
   content: "";
@@ -443,7 +462,7 @@ body {
   position: relative;
   z-index: 1;
   margin-block-start: .7rem;
-  font: 400 clamp(1.8rem, 4vw, 3.15rem)/.94 var(--bm-display);
+  font: 600 clamp(1.8rem, 4vw, 3.15rem)/.94 var(--bm-display);
 }
 
 .bm-book-art {
@@ -508,25 +527,22 @@ body {
 .bm-final-inner .bm-actions { justify-content: center; }
 
 .bm-final .bm-actions .wp-element-button {
-  background: var(--bm-soft-gold);
+  --bm-button-fill: var(--bm-soft-gold);
+  --bm-button-ink: var(--bm-deep-maroon);
   border-color: var(--bm-soft-gold);
-  color: var(--bm-deep-maroon);
-}
-
-.bm-final .bm-actions .wp-element-button:hover {
-  background: var(--bm-white);
-  border-color: var(--bm-white);
-  color: var(--bm-deep-maroon);
 }
 
 .bm-final .bm-actions .is-style-outline .wp-element-button {
-  background: transparent;
-  border-color: var(--bm-soft-gold);
-  color: var(--bm-white);
+  --bm-button-fill: var(--bm-maroon);
+  --bm-button-ink: var(--bm-white);
+  border: 1px solid var(--bm-soft-gold);
+  background: var(--bm-button-fill);
+  color: var(--bm-button-ink);
 }
 
-.bm-final .bm-actions .is-style-outline .wp-element-button:hover {
-  background: var(--bm-deep-maroon);
+.bm-final .bm-actions .is-style-outline .wp-element-button:is(:hover, :focus-visible, :active) {
+  color: var(--bm-button-fill);
+  background: var(--bm-button-ink);
 }
 
 .bm-site-footer { background: var(--bm-white); }
@@ -546,7 +562,7 @@ body {
 .bm-footer-links h2 {
   margin: 0 0 .3rem;
   color: var(--bm-gold);
-  font: 400 1.75rem/1 var(--bm-display);
+  font: 600 1.75rem/1 var(--bm-display);
 }
 
 .bm-footer-links ul { list-style: none; margin: 0; padding: 0; }
@@ -589,8 +605,8 @@ body {
   }
 }
 
-@keyframes bm-portrait-shift { from { transform: translateY(0); } to { transform: translateY(14px); } }
-@keyframes bm-frame-shift { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@keyframes bm-portrait-shift { from { transform: translateY(0); } to { transform: translate3d(15px, 5px, 0); } }
+@keyframes bm-frame-shift { from { transform: translateY(0); } to { transform: translate3d(-10px, -4px, 0); } }
 @keyframes bm-book-turn { from { transform: rotateY(-13deg); } to { transform: rotateY(-5deg); } }
 
 @media (max-width: 64rem) {
@@ -610,8 +626,8 @@ body {
     block-size: 2.75rem;
     min-block-size: 2.75rem;
     padding-inline: .65rem;
-    background: transparent;
-    color: var(--bm-maroon);
+    --bm-button-fill: var(--bm-white);
+    --bm-button-ink: var(--bm-maroon);
     font-size: .875rem;
     cursor: pointer;
   }
@@ -659,10 +675,36 @@ body {
   .bm-book { transform: none; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .bm-entered { animation: bm-enter .26s ease-out both; }
+
+.bm-service-landing { padding-block: clamp(3rem, 7vw, 6rem); }
+.bm-service-landing .bm-hero-title { max-inline-size: 15ch; margin-block: .6rem 1rem; }
+.bm-service-landing .bm-intro { max-inline-size: 52ch; margin-block-end: 1.3rem; }
+.bm-service-landing .bm-section-heading { margin-block-start: 3.2rem; }
+.bm-service-landing .bm-process-grid { margin-block-end: 2rem; }
+.bm-service-landing .bm-step p { max-inline-size: 34ch; }
+.bm-service-landing .bm-service-inquiry {
+  padding: clamp(1.25rem, 4vw, 2.6rem);
+  border: 1px solid var(--bm-border);
+  background: #f1e9df;
 }
+.bm-service-inquiry p { margin-block: .5rem 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bm-entered {
+    animation: bm-enter .58s cubic-bezier(.2, .75, .25, 1) both;
+    animation-delay: var(--bm-reveal-delay, 0ms);
+  }
+  .bm-entered:focus-within { animation: none; }
+}
+
 @keyframes bm-enter {
-  from { transform: translateY(10px); }
-  to { transform: translateY(0); }
+  from { opacity: .25; transform: perspective(850px) translate3d(-22px, 10px, -22px) rotateY(7deg); }
+  to { opacity: 1; transform: perspective(850px) translate3d(0, 0, 0) rotateY(0); }
+}
+
+@media (max-width: 39rem) {
+  @keyframes bm-enter {
+    from { opacity: .4; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
 }
